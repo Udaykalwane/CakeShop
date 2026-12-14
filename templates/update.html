@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+<h1 class="text-center mb-5">Premium CakeShop</h1>
+
+<div class="row">
+
+{% for c in cakes %}
+<div class="col-md-4 mb-4">
+<div class="card">
+
+<img src="{{c.image.url}}" class="card-img-top" style="height:250px;object-fit:cover;">
+
+<div class="card-body text-center">
+<h5>{{c.name}}</h5>
+<p class="fw-bold">₹{{c.price}}</p>
+
+<a href="/add/{{c.id}}" class="btn btn-dark">Add to Cart</a>
+
+</div>
+
+</div>
+</div>
+{% endfor %}
+
+</div>
+</div>
+
+{% endblock %}

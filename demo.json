@@ -1,0 +1,10 @@
+[
+{"model":"store.category","pk":1,"fields":{"name":"Birthday"}},
+
+{"model":"store.cake","pk":1,"fields":{"name":"Chocolate Cake","price":499,"description":"Rich chocolate cake","image":"cakes/cake-chocolate.jpg","category":1}},
+{"model":"store.cake","pk":2,"fields":{"name":"Heart Shape Cake","price":599,"description":"Romantic heart cake","image":"cakes/cake-heartshape.jpg","category":1}},
+{"model":"store.cake","pk":3,"fields":{"name":"Simple Cream Cake","price":399,"description":"Simple cream cake","image":"cakes/cake-simplecake.jpg","category":1}},
+{"model":"store.cake","pk":4,"fields":{"name":"Vanilla Cake","price":449,"description":"Soft vanilla cake","image":"cakes/cake-vanila.jpg","category":1}},
+{"model":"store.cake","pk":5,"fields":{"name":"Cup Cake","price":199,"description":"Mini cupcake delight","image":"cakes/cup-cake.jpg","category":1}},
+{"model":"store.cake","pk":6,"fields":{"name":"Delightful Cupcakes","price":299,"description":"Sweet cupcake combo","image":"cakes/delightful_cupcakes.jpg","category":1}}
+]

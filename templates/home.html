@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+<h1 class="text-center mb-5">🍰 Premium CakeShop</h1>
+
+<div class="row" id="cakeContainer">
+
+{% if cakes %}
+{% for c in cakes %}
+<div class="col-md-4 mb-4">
+<div class="card shadow-sm">
+
+{% if c.image %}
+<img src="{{c.image.url}}" class="card-img-top">
+{% endif %}
+
+<div class="card-body text-center">
+<h5>{{c.name}}</h5>
+<p class="fw-bold">₹{{c.price}}</p>
+<a href="/add/{{c.id}}" class="btn btn-dark">Add to Cart</a>
+</div>
+
+</div>
+</div>
+{% endfor %}
+{% else %}
+<h4 class="text-center">No cakes available</h4>
+{% endif %}
+
+</div>
+</div>
+
+<script>
+const searchBox = document.getElementById("searchBox")
+const container = document.getElementById("cakeContainer")
+
+if(searchBox){
+searchBox.addEventListener("input", () => {
+
+if(searchBox.value.trim() === ""){
+location.reload()
+return
+}
+
+fetch(`/search/?q=${searchBox.value}`)
+.then(res => res.json())
+.then(data => {
+
+if(data.length === 0){
+container.innerHTML = "<h4 class='text-center mt-4'>No cakes found</h4>"
+return
+}
+
+let html = ""
+
+data.forEach(c => {
+html += `
+<div class="col-md-4 mb-4">
+<div class="card shadow-sm">
+<img src="${c.image}" class="card-img-top">
+<div class="card-body text-center">
+<h5>${c.name}</h5>
+<p>₹${c.price}</p>
+<a href="/add/${c.id}" class="btn btn-dark btn-sm">Add to Cart</a>
+</div>
+</div>
+</div>
+`
+})
+
+container.innerHTML = html
+})
+})
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Order Successful - CakeShop{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-6">
+
+<div class="card shadow-lg border-0 text-center p-5">
+
+<!-- Success Icon -->
+<div class="mb-4">
+<i class="bi bi-check-circle-fill text-success" style="font-size:70px;"></i>
+</div>
+
+<h2 class="fw-bold text-success mb-3">
+Order Placed Successfully 🎉
+</h2>
+
+<p class="text-muted mb-4">
+Thank you for your order. Your delicious cake will be prepared soon!
+</p>
+
+<hr>
+
+<div class="mb-4">
+
+<p class="mb-1">
+<i class="bi bi-clock"></i>
+Estimated Delivery
+</p>
+
+<h5 class="fw-bold">
+2 Days
+</h5>
+
+</div>
+
+<div class="alert alert-light">
+
+<i class="bi bi-truck"></i>
+Your order will be delivered to your provided address.
+
+</div>
+
+<!-- Buttons -->
+<div class="d-grid gap-2 mt-4">
+
+<a href="/" class="btn btn-dark btn-lg">
+<i class="bi bi-shop"></i>
+Continue Shopping
+</a>
+
+<a href="/orders/" class="btn btn-outline-dark">
+<i class="bi bi-bag"></i>
+View My Orders
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
