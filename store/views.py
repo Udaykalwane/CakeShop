@@ -62,8 +62,17 @@ def cart(request):
         return redirect("/login/")
 
     cart, _ = Cart.objects.get_or_create(user=request.user)
-    items = CartItem.objects.filter(cart=cart)
-    return render(request, "cart.html", {"items": items})
+    items = CartItem.objects.filter(cart=cart).select_related("cake", "cake__category")
+    total = sum((item.cake.price * item.quantity for item in items), 0)
+    delivery = 0 if total >= 500 else 50
+    grand_total = total + delivery
+
+    return render(request, "cart.html", {
+        "items": items,
+        "total": total,
+        "delivery": delivery,
+        "grand_total": grand_total,
+    })
 
 
 def add_cart(request, id):
