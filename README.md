@@ -82,7 +82,9 @@ CakeShop/
    python manage.py runserver
    ```
 
-6. Open http://127.0.0.1:8000/ in your browser.
+6. Open the local website at http://127.0.0.1:8000/. This address works only on the computer where you started the development server.
+
+   **For recruiters and other visitors:** use the [public CakeShop demo](https://cakeshop-udaykalwane.onrender.com).
 
 ## Notes
 
