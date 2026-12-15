@@ -40,7 +40,7 @@
                     {% for i in items %}
                     <div class="d-flex justify-content-between mb-3">
                         <div><strong>{{ i.cake.name }}</strong><br><small class="text-muted">Qty: {{ i.quantity }}</small></div>
-                        <span>₹{{ i.cake.price|floatformat:2 }}</span>
+                        <span>₹{{ i.line_total|floatformat:2 }}</span>
                     </div>
                     {% endfor %}
                     <hr>
