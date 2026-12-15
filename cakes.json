@@ -1,0 +1,111 @@
+[
+{
+  "model": "store.category",
+  "pk": 1,
+  "fields": {
+    "name": "Birthday"
+  }
+},
+{
+  "model": "store.cake",
+  "pk": 1,
+  "fields": {
+    "name": "Chocolate Cake",
+    "description": "Rich chocolate cake",
+    "category": 1,
+    "price": "499.00",
+    "original_price": null,
+    "weight": "500g",
+    "rating": 4.0,
+    "reviews": 0,
+    "image": "cakes/cake-chocolate.jpg",
+    "slug": null,
+    "available": true
+  }
+},
+{
+  "model": "store.cake",
+  "pk": 2,
+  "fields": {
+    "name": "Heart Shape Cake",
+    "description": "Romantic heart cake",
+    "category": 1,
+    "price": "599.00",
+    "original_price": null,
+    "weight": "500g",
+    "rating": 4.0,
+    "reviews": 0,
+    "image": "cakes/cake-heartshape.jpg",
+    "slug": null,
+    "available": true
+  }
+},
+{
+  "model": "store.cake",
+  "pk": 3,
+  "fields": {
+    "name": "Simple Cream Cake",
+    "description": "Simple cream cake",
+    "category": 1,
+    "price": "399.00",
+    "original_price": null,
+    "weight": "500g",
+    "rating": 4.0,
+    "reviews": 0,
+    "image": "cakes/cake-simplecake.jpg",
+    "slug": null,
+    "available": true
+  }
+},
+{
+  "model": "store.cake",
+  "pk": 4,
+  "fields": {
+    "name": "Vanilla Cake",
+    "description": "Soft vanilla cake",
+    "category": 1,
+    "price": "449.00",
+    "original_price": null,
+    "weight": "500g",
+    "rating": 4.0,
+    "reviews": 0,
+    "image": "cakes/cake-vanila.jpg",
+    "slug": null,
+    "available": true
+  }
+},
+{
+  "model": "store.cake",
+  "pk": 5,
+  "fields": {
+    "name": "Cup Cake",
+    "description": "Mini cupcake delight",
+    "category": 1,
+    "price": "199.00",
+    "original_price": null,
+    "weight": "500g",
+    "rating": 4.0,
+    "reviews": 0,
+    "image": "cakes/cup-cake.jpg",
+    "slug": null,
+    "available": true
+  }
+},
+{
+  "model": "store.cake",
+  "pk": 6,
+  "fields": {
+    "name": "Delightful Cupcakes",
+    "description": "Sweet cupcake combo",
+    "category": 1,
+    "price": "299.00",
+    "original_price": null,
+    "weight": "500g",
+    "rating": 4.0,
+    "reviews": 0,
+    "image": "cakes/delightful_cupcakes.jpg",
+    "slug": null,
+    "available": true
+  }
+}
+]
