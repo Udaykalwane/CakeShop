@@ -52,13 +52,6 @@ python manage.py runserver
 
 Open **http://127.0.0.1:8000/** for local development. The [public CakeShop demo](https://cakeshop-udaykalwane.onrender.com/) is available as a hosted showcase.
 
-## Demo Notes
-
-- Cash on delivery is the checkout method shown by this project.
-- Online payment processing is not configured.
-- The hosted version is a portfolio demonstration. Do not enter real payment information.
-- Free hosting and its local database storage may not provide durable production data storage.
-
 ## Skills Demonstrated
 
 Django application development, product catalogue presentation, user authentication, shopping cart workflows, checkout logic, relational data handling, and deployment.
