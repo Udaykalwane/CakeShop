@@ -4,147 +4,54 @@
 {% block title %}Checkout - CakeShop{% endblock %}
 
 {% block content %}
-
 <div class="container py-5">
-
-<div class="row">
-
-<!-- LEFT SIDE : ADDRESS -->
-<div class="col-lg-7">
-
-<div class="card shadow-sm border-0 mb-4">
-<div class="card-body p-4">
-
-<h4 class="mb-4 fw-bold">
-<i class="bi bi-geo-alt"></i> Delivery Details
-</h4>
-
-<form method="post">
-{% csrf_token %}
-
-<div class="mb-3">
-<label class="form-label">Full Address</label>
-<textarea name="address" class="form-control" rows="3" required placeholder="Enter delivery address"></textarea>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h4 class="mb-4 fw-bold"><i class="bi bi-geo-alt"></i> Delivery Details</h4>
+                    {% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}{% endif %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label" for="address">Full Address</label>
+                            <textarea id="address" name="address" class="form-control" rows="3" required minlength="10" placeholder="House/flat, street, area, city, PIN code"></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <input id="phone" type="tel" name="phone" class="form-control" required minlength="10" maxlength="15" pattern="[0-9+() -]{10,18}" placeholder="Enter phone number">
+                        </div>
+                        <h5 class="mb-3"><i class="bi bi-cash-coin"></i> Payment Method</h5>
+                        <div class="form-check border rounded-3 p-3 ps-5 mb-4">
+                            <input class="form-check-input" type="radio" name="payment" id="cod" value="cod" checked>
+                            <label class="form-check-label fw-semibold" for="cod">Cash on Delivery</label>
+                            <div class="small text-muted">Pay when your order is delivered.</div>
+                        </div>
+                        <div class="alert alert-info small">Online payment is not available yet. This demo checkout currently supports Cash on Delivery only.</div>
+                        <button type="submit" class="btn btn-dark btn-lg w-100"><i class="bi bi-bag-check"></i> Place COD Order</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4"><i class="bi bi-receipt"></i> Order Summary</h4>
+                    {% for i in items %}
+                    <div class="d-flex justify-content-between mb-3">
+                        <div><strong>{{ i.cake.name }}</strong><br><small class="text-muted">Qty: {{ i.quantity }}</small></div>
+                        <span>₹{{ i.cake.price|floatformat:2 }}</span>
+                    </div>
+                    {% endfor %}
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span>₹{{ total|floatformat:2 }}</span></div>
+                    <div class="d-flex justify-content-between mb-2"><span>Delivery</span>{% if delivery == 0 %}<span class="text-success">FREE</span>{% else %}<span>₹{{ delivery|floatformat:2 }}</span>{% endif %}</div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span>₹{{ grand_total|floatformat:2 }}</span></div>
+                    <p class="small text-muted mt-3 mb-0">Free delivery on orders of ₹500 or more.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-
-<div class="mb-3">
-<label class="form-label">Phone Number</label>
-<input type="text" name="phone" class="form-control" required placeholder="Enter phone number">
-</div>
-
-<div class="mb-4">
-<label class="form-label">Delivery Note</label>
-<textarea class="form-control" rows="2" placeholder="Optional message (eg. birthday message)"></textarea>
-</div>
-
-<hr>
-
-<h5 class="mb-3">
-<i class="bi bi-credit-card"></i> Payment Method
-</h5>
-
-<div class="form-check mb-2">
-<input class="form-check-input" type="radio" name="payment" checked>
-<label class="form-check-label">
-Cash on Delivery
-</label>
-</div>
-
-<div class="form-check mb-2">
-<input class="form-check-input" type="radio" name="payment">
-<label class="form-check-label">
-UPI / Online Payment
-</label>
-</div>
-
-<div class="form-check mb-4">
-<input class="form-check-input" type="radio" name="payment">
-<label class="form-check-label">
-Credit / Debit Card
-</label>
-</div>
-
-<button class="btn btn-dark btn-lg w-100">
-<i class="bi bi-bag-check"></i> Place Order
-</button>
-
-</form>
-
-</div>
-</div>
-
-</div>
-
-
-<!-- RIGHT SIDE : ORDER SUMMARY -->
-<div class="col-lg-5">
-
-<div class="card shadow-sm border-0 sticky-top" style="top:100px">
-
-<div class="card-body p-4">
-
-<h4 class="fw-bold mb-4">
-<i class="bi bi-receipt"></i> Order Summary
-</h4>
-
-{% for i in items %}
-
-<div class="d-flex justify-content-between mb-2">
-
-<div>
-<strong>{{ i.cake.name }}</strong><br>
-<small class="text-muted">Qty: {{ i.quantity }}</small>
-</div>
-
-<div>
-₹{% widthratio i.cake.price 1 i.quantity %}
-</div>
-
-</div>
-
-{% endfor %}
-
-<hr>
-
-<div class="d-flex justify-content-between mb-2">
-<span>Subtotal</span>
-<span>₹{{ total|floatformat:2 }}</span>
-</div>
-
-<div class="d-flex justify-content-between mb-2">
-<span>Delivery</span>
-
-{% if delivery == 0 %}
-<span class="text-success">FREE</span>
-{% else %}
-<span>₹{{ delivery|floatformat:2 }}</span>
-{% endif %}
-
-</div>
-
-<hr>
-
-<div class="d-flex justify-content-between fw-bold fs-5">
-<span>Total</span>
-
-<span>
-₹{{ grand_total|floatformat:2 }}
-</span>
-
-</div>
-
-<div class="alert alert-light mt-4 small">
-<i class="bi bi-clock"></i>
-Estimated Delivery: <b>2 Days</b>
-</div>
-
-</div>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
 {% endblock %}
