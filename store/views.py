@@ -3,6 +3,7 @@ import re
 
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.db import transaction
@@ -13,6 +14,20 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .models import Cake, Cart, CartItem, Order, OrderItem, Category
+
+
+class SafePasswordResetView(auth_views.PasswordResetView):
+    """Show a useful message instead of a server error when email is not configured."""
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except Exception:
+            messages.error(
+                self.request,
+                "Password reset email could not be sent because email delivery is not configured on this demo.",
+            )
+            return self.form_invalid(form)
 
 
 def home(request):
