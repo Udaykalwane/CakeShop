@@ -47,10 +47,6 @@ def search_cakes(request):
     return JsonResponse(data, safe=False)
 
 
-def search_suggestions(request):
-    return JsonResponse([])
-
-
 def product_detail(request, id):
     product = get_object_or_404(Cake, id=id, available=True)
     return render(request, "product_detail.html", {"product": product})
