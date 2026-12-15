@@ -43,7 +43,7 @@
                             </div>
                         </div>
                         <div class="col-3 col-md-2 text-end">
-                            <span class="fw-bold">₹{{ i.cake.price|floatformat:2 }}</span>
+                            <span class="fw-bold">₹{{ i.line_total|floatformat:2 }}</span>
                             <form method="post" action="{% url 'store:remove_item' i.id %}" class="mt-2">{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Remove {{ i.cake.name }}"><i class="bi bi-trash"></i> Remove</button></form>
                         </div>
                     </div>
