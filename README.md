@@ -2,6 +2,14 @@
 
 A Django-based cake shop web application built with Python and Django.
 
+## Live Demo
+
+[Open CakeShop website](https://cakeshop-udaykalwane.onrender.com)
+
+## Source Code
+
+[View this project on GitHub](https://github.com/Udaykalwane/CakeShop)
+
 ## Screenshots
 
 ### Homepage
