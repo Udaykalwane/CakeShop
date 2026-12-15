@@ -1,95 +1,61 @@
 # CakeShop
 
-A Django-based cake shop web application built with Python and Django.
+A Django-based cake shop web application showcasing an online storefront, product browsing, user accounts, a shopping cart, and a cash-on-delivery checkout flow.
 
-## Live Demo
-
-[Open CakeShop website](https://cakeshop-udaykalwane.onrender.com)
-
-## Source Code
-
-[View this project on GitHub](https://github.com/Udaykalwane/CakeShop)
+<p align="center">
+  <a href="https://cakeshop-udaykalwane.onrender.com/"><strong>Live Demo</strong></a>
+  ·
+  <a href="https://github.com/Udaykalwane/CakeShop"><strong>Source Code</strong></a>
+</p>
 
 ## Screenshots
 
-### Homepage
-![CakeShop Homepage](<Homepage.png>)
+| Store homepage | Shopping cart |
+|---|---|
+| ![CakeShop homepage](Homepage.png) | ![Shopping cart](Shopping%20Cart.png) |
 
-### Shopping Cart
-![CakeShop Shopping Cart](<Shopping Cart.png>)
+![Signup page](Signup%20Page.png)
 
-### Signup Page
-![CakeShop Signup Page](<Signup Page.png>)
+## Features
 
-## Project overview
+- Browse the cake storefront and product catalogue.
+- User registration and account access.
+- Shopping cart experience.
+- Checkout flow with cash on delivery.
+- Django-powered server-side application.
+- Public demo hosted on Render.
 
-CakeShop is a web application project for a cake shop. It includes Django apps for the main project and store functionality, HTML templates, CSS styling, and cake images.
+## Technology Stack
 
-## Built with
+| Layer | Tools |
+|---|---|
+| Backend | Python, Django |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLite |
+| Image handling | Pillow |
+| Deployment | Render |
 
-- Python
-- Django
-- HTML
-- CSS
-- SQLite for local development
-- Pillow for image handling
+## Run Locally
 
-## Project structure
+**Requirements:** Python and Git.
 
-```text
-CakeShop/
-├── cakeShop/          # Django project configuration
-├── cakeShop_pro/      # Main application
-├── store/             # Store application
-├── templates/         # HTML templates
-├── static/            # CSS and other static files
-├── media/             # Uploaded and project images
-├── manage.py
-└── requirements.txt
+```powershell
+git clone https://github.com/Udaykalwane/CakeShop.git
+cd CakeShop
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
 ```
 
-## Run locally
+Open **http://127.0.0.1:8000/** for local development. The [public CakeShop demo](https://cakeshop-udaykalwane.onrender.com/) is available as a hosted showcase.
 
-1. Clone the repository:
+## Skills Demonstrated
 
-   ```bash
-   git clone https://github.com/Udaykalwane/CakeShop.git
-   cd CakeShop
-   ```
+Django application development, product catalogue presentation, user authentication, shopping cart workflows, checkout logic, relational data handling, and deployment.
 
-2. Create and activate a virtual environment (Windows PowerShell):
+## Author
 
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-4. Apply database migrations:
-
-   ```bash
-   python manage.py migrate
-   ```
-
-5. Start the development server:
-
-   ```bash
-   python manage.py runserver
-   ```
-
-6. Open the [CakeShop live demo](https://cakeshop-udaykalwane.onrender.com).
-
-## Notes
-
-- This repository is the source code for the project.
-- The local SQLite database and environment files are excluded from Git.
-- Configure secret keys and other environment-specific settings securely before deploying.
-
-## Status
-
-Development project. Production deployment and configuration should be reviewed before public use.
+**Uday Kalwane** · [GitHub](https://github.com/Udaykalwane)
