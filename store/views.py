@@ -160,7 +160,21 @@ def category_products(request, category_id):
 
 
 def checkout(request):
-    return render(request, "checkout.html")
+    if not request.user.is_authenticated:
+        return redirect("/login/")
+
+    cart, _ = Cart.objects.get_or_create(user=request.user)
+    items = CartItem.objects.filter(cart=cart).select_related("cake", "cake__category")
+    total = sum((item.cake.price * item.quantity for item in items), 0)
+    delivery = 0 if total >= 500 else 50
+    grand_total = total + delivery
+
+    return render(request, "checkout.html", {
+        "items": items,
+        "total": total,
+        "delivery": delivery,
+        "grand_total": grand_total,
+    })
 
 
 def success(request):
