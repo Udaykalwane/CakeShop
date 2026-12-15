@@ -25,6 +25,7 @@ Order Placed Successfully 🎉
 <p class="text-muted mb-4">
 Thank you for your order. Your delicious cake will be prepared soon!
 </p>
+{% if order %}<p class="fw-semibold">Order number: #{{ order.id }}</p><p class="small text-muted">Payment method: Cash on Delivery</p>{% endif %}
 
 <hr>
 
@@ -56,7 +57,7 @@ Your order will be delivered to your provided address.
 Continue Shopping
 </a>
 
-<a href="/orders/" class="btn btn-outline-dark">
+<a href="{% url 'store:order_history' %}" class="btn btn-outline-dark">
 <i class="bi bi-bag"></i>
 View My Orders
 </a>
