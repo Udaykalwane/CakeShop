@@ -4,6 +4,7 @@ from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.http import JsonResponse, HttpResponse
+from django.templatetags.static import static
 from datetime import date
 
 from .models import Cake, Cart, CartItem, Order, OrderItem, Category
@@ -30,7 +31,7 @@ def search_cakes(request):
             "id": c.id,
             "name": c.name,
             "price": str(c.price),
-            "image": c.image.url if c.image else ""
+            "image": static(c.image.name) if c.image else ""
         })
 
     return JsonResponse(data, safe=False)
@@ -81,9 +82,8 @@ def add_cart(request, id):
 
 
 # =========================
-# AUTH SYSTEM (🔥 FIXED)
+# AUTH SYSTEM
 # =========================
-
 def login_view(request):
 
     if request.method == "POST":
@@ -111,26 +111,23 @@ def signup(request):
         password = request.POST.get("password")
         confirm = request.POST.get("confirm_password")
 
-        # password match check
         if password != confirm:
             return render(request, "signup.html", {
                 "error": "Passwords do not match"
             })
 
-        # username exists
         if User.objects.filter(username=username).exists():
             return render(request, "signup.html", {
                 "error": "Username already exists"
             })
 
-        # create user
         user = User.objects.create_user(
             username=username,
             email=email,
             password=password
         )
 
-        login(request, user)   # auto login
+        login(request, user)
         return redirect("/")
 
     return render(request, "signup.html")
