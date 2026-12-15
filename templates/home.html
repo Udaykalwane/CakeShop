@@ -1,79 +1,61 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}CakeShop - Fresh Cakes{% endblock %}
+
 {% block content %}
-
 <div class="container py-5">
-<h1 class="text-center mb-5">🍰 Premium CakeShop</h1>
-
-<div class="row" id="cakeContainer">
-
-{% if cakes %}
-{% for c in cakes %}
-<div class="col-md-4 mb-4">
-<div class="card shadow-sm">
-
-{% if c.image %}
-<img src="{% static c.image.name %}" class="card-img-top" alt="{{ c.name }}">
-{% endif %}
-
-<div class="card-body text-center">
-<h5>{{c.name}}</h5>
-<p class="fw-bold">₹{{c.price}}</p>
-<a href="/add/{{c.id}}" class="btn btn-dark">Add to Cart</a>
-</div>
-
-</div>
-</div>
-{% endfor %}
-{% else %}
-<h4 class="text-center">No cakes available</h4>
-{% endif %}
-
-</div>
+    <h1 class="text-center mb-5">Premium CakeShop</h1>
+    {% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}{% endif %}
+    <div class="row" id="cakeContainer">
+        {% if cakes %}
+            {% for c in cakes %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    {% if c.image %}<a href="{% url 'store:product_detail' c.id %}"><img src="{% static c.image.name %}" class="card-img-top" alt="{{ c.name }}"></a>{% endif %}
+                    <div class="card-body text-center">
+                        <h5><a class="text-dark text-decoration-none" href="{% url 'store:product_detail' c.id %}">{{ c.name }}</a></h5>
+                        <p class="fw-bold">₹{{ c.price|floatformat:2 }}</p>
+                        {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'store:add_cart' c.id %}">{% csrf_token %}<button type="submit" class="btn btn-dark">Add to Cart</button></form>
+                        {% else %}
+                        <a href="{% url 'store:login' %}?next={% url 'store:product_detail' c.id %}" class="btn btn-dark">Login to Add</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <h4 class="text-center">No cakes available</h4>
+        {% endif %}
+    </div>
 </div>
 
 <script>
-const searchBox = document.getElementById("searchBox")
-const container = document.getElementById("cakeContainer")
-
-if(searchBox){
-searchBox.addEventListener("input", () => {
-
-if(searchBox.value.trim() === ""){
-location.reload()
-return
-}
-
-fetch(`/search/?q=${encodeURIComponent(searchBox.value)}`)
-.then(res => res.json())
-.then(data => {
-
-if(data.length === 0){
-container.innerHTML = "<h4 class='text-center mt-4'>No cakes found</h4>"
-return
-}
-
-let html = ""
-data.forEach(c => {
-html += `
-<div class="col-md-4 mb-4">
-<div class="card shadow-sm">
-<img src="${c.image}" class="card-img-top" alt="${c.name}">
-<div class="card-body text-center">
-<h5>${c.name}</h5>
-<p>₹${c.price}</p>
-<a href="/add/${c.id}" class="btn btn-dark btn-sm">Add to Cart</a>
-</div>
-</div>
-</div>
-`
-})
-
-container.innerHTML = html
-})
-})
+const searchBox = document.getElementById("searchBox");
+const container = document.getElementById("cakeContainer");
+if (searchBox && container) {
+    searchBox.addEventListener("input", () => {
+        const query = searchBox.value.trim();
+        if (!query) { location.reload(); return; }
+        fetch(`/search/?q=${encodeURIComponent(query)}`)
+            .then(response => { if (!response.ok) throw new Error("Search failed"); return response.json(); })
+            .then(data => {
+                if (!data.length) { container.innerHTML = "<h4 class='text-center mt-4'>No cakes found</h4>"; return; }
+                container.innerHTML = data.map(c => `
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm h-100">
+                            <a href="/product/${c.id}/"><img src="${c.image}" class="card-img-top" alt="${c.name}"></a>
+                            <div class="card-body text-center">
+                                <h5><a class="text-dark text-decoration-none" href="/product/${c.id}/">${c.name}</a></h5>
+                                <p class="fw-bold">₹${c.price}</p>
+                                <a href="/login/?next=/product/${c.id}/" class="btn btn-dark">Login to Add</a>
+                            </div>
+                        </div>
+                    </div>`).join("");
+            })
+            .catch(() => { container.innerHTML = "<p class='text-center text-danger'>Search is temporarily unavailable. Please try again.</p>"; });
+    });
 }
 </script>
-
 {% endblock %}
