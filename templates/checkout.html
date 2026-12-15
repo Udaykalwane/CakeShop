@@ -108,16 +108,16 @@ Credit / Debit Card
 
 <div class="d-flex justify-content-between mb-2">
 <span>Subtotal</span>
-<span>₹{{ total }}</span>
+<span>₹{{ total|floatformat:2 }}</span>
 </div>
 
 <div class="d-flex justify-content-between mb-2">
 <span>Delivery</span>
 
-{% if total >= 500 %}
+{% if delivery == 0 %}
 <span class="text-success">FREE</span>
 {% else %}
-<span>₹50</span>
+<span>₹{{ delivery|floatformat:2 }}</span>
 {% endif %}
 
 </div>
@@ -128,11 +128,7 @@ Credit / Debit Card
 <span>Total</span>
 
 <span>
-{% if total >= 500 %}
-₹{{ total }}
-{% else %}
-₹{{ total|add:50 }}
-{% endif %}
+₹{{ grand_total|floatformat:2 }}
 </span>
 
 </div>
