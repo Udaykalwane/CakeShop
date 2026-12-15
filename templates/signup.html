@@ -139,10 +139,10 @@ required>
 <!-- Terms -->
 <div class="form-check mb-4">
 
-<input class="form-check-input" type="checkbox" required>
+<input class="form-check-input" type="checkbox" name="terms" required>
 
 <label class="form-check-label small">
-I agree to the <a href="#" class="text-dark fw-semibold">Terms & Conditions</a>
+I agree to the <a href="{% url 'store:terms' %}" class="text-dark fw-semibold">Terms & Conditions</a>
 </label>
 
 </div>
