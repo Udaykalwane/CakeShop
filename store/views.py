@@ -236,6 +236,7 @@ def checkout(request):
                     for item in items
                 ])
                 CartItem.objects.filter(cart=user_cart).delete()
+                request.session["last_order_id"] = order.id
             return redirect("store:success")
 
     return render(request, "checkout.html", {
@@ -248,7 +249,8 @@ def checkout(request):
 
 @login_required(login_url="/login/")
 def success(request):
-    order = Order.objects.filter(user=request.user).order_by("-created_at").first()
+    order_id = request.session.pop("last_order_id", None)
+    order = Order.objects.filter(user=request.user, id=order_id).first() if order_id else None
     return render(request, "success.html", {"order": order})
 
 
