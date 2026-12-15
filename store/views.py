@@ -49,8 +49,10 @@ def product_detail_slug(request, slug):
 @login_required(login_url="/login/")
 def cart(request):
     user_cart, _ = Cart.objects.get_or_create(user=request.user)
-    items = CartItem.objects.filter(cart=user_cart).select_related("cake", "cake__category")
-    total = sum((item.cake.price * item.quantity for item in items), Decimal("0.00"))
+    items = list(CartItem.objects.filter(cart=user_cart).select_related("cake", "cake__category"))
+    for item in items:
+        item.line_total = item.cake.price * item.quantity
+    total = sum((item.line_total for item in items), Decimal("0.00"))
     delivery = Decimal("0.00") if total >= Decimal("500.00") else Decimal("50.00")
     return render(request, "cart.html", {
         "items": items,
@@ -158,6 +160,8 @@ def signup(request):
             error = "Username already exists."
         elif User.objects.filter(email__iexact=email).exists():
             error = "An account with this email already exists."
+        elif request.POST.get("terms") != "on":
+            error = "Please accept the Terms & Conditions to continue."
         elif len(password) < 8:
             error = "Password must contain at least 8 characters."
         elif password != confirm:
@@ -195,6 +199,8 @@ def category_products(request, category_id):
 def checkout(request):
     user_cart, _ = Cart.objects.get_or_create(user=request.user)
     items = list(CartItem.objects.filter(cart=user_cart).select_related("cake"))
+    for item in items:
+        item.line_total = item.cake.price * item.quantity
     if not items:
         messages.info(request, "Your cart is empty. Add a cake before checkout.")
         return redirect("store:cart")
@@ -267,7 +273,6 @@ def order_detail(request, id):
 
 
 # Remaining optional pages/endpoints are kept as placeholders until those features are implemented.
-def search_suggestions(request): return JsonResponse([])
 def save_for_later(request, id): return redirect("store:cart")
 def apply_promo(request): return JsonResponse({"success": False, "message": "Promo codes are not available yet."})
 def validate_checkout(request): return JsonResponse({"valid": False, "message": "Please submit checkout to validate your details."})
@@ -286,7 +291,7 @@ def api_cart(request): return JsonResponse({"cart": []})
 def api_add_to_cart(request): return JsonResponse({"success": False}, status=501)
 def api_update_cart(request): return JsonResponse({"success": False}, status=501)
 def api_remove_from_cart(request): return JsonResponse({"success": False}, status=501)
-def api_products(request): return JsonResponse(list(Cake.objects.filter(available=True).values("id", "name", "price", "description")))
+def api_products(request): return JsonResponse(list(Cake.objects.filter(available=True).values("id", "name", "price", "description")), safe=False)
 def api_product_detail(request, id): 
     cake = get_object_or_404(Cake, id=id, available=True)
     return JsonResponse({"id": cake.id, "name": cake.name, "price": str(cake.price), "description": cake.description})
