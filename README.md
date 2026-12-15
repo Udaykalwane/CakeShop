@@ -2,6 +2,17 @@
 
 A Django-based cake shop web application built with Python and Django.
 
+## Screenshots
+
+### Homepage
+![CakeShop Homepage](<Homepage.png>)
+
+### Shopping Cart
+![CakeShop Shopping Cart](<Shopping Cart.png>)
+
+### Signup Page
+![CakeShop Signup Page](<Signup Page.png>)
+
 ## Project overview
 
 CakeShop is a web application project for a cake shop. It includes Django apps for the main project and store functionality, HTML templates, CSS styling, and cake images.
