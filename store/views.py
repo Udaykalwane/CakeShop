@@ -96,6 +96,25 @@ def _get_user_cart_item(request, id):
 
 @login_required(login_url="/login/")
 @require_POST
+def update_cart_item(request, id):
+    item = _get_user_cart_item(request, id)
+    try:
+        quantity = int(request.POST.get("quantity", item.quantity))
+    except (TypeError, ValueError):
+        messages.error(request, "Please enter a valid quantity.")
+        return redirect("store:cart")
+    if quantity < 1:
+        item.delete()
+        messages.success(request, "Item removed from your cart.")
+    else:
+        item.quantity = min(quantity, 20)
+        item.save(update_fields=["quantity"])
+        messages.success(request, "Cart quantity updated.")
+    return redirect("store:cart")
+
+
+@login_required(login_url="/login/")
+@require_POST
 def increase_qty(request, id):
     item = _get_user_cart_item(request, id)
     if item.quantity < 20:
