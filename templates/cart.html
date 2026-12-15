@@ -60,7 +60,7 @@
                                 <div class="d-flex align-items-center gap-3">
 
                                     {% if i.cake.image %}
-                                        <img src="{{ i.cake.image.url }}" 
+                                        <img src="{% static i.cake.image.name %}" 
                                         class="rounded-3" 
                                         style="width:80px;height:80px;object-fit:cover;">
                                     {% endif %}
@@ -141,16 +141,16 @@
 
                         <div class="d-flex justify-content-between mb-2">
                             <span>Subtotal</span>
-                            <span>₹{{ total }}</span>
+                            <span>₹{{ total|floatformat:2 }}</span>
                         </div>
 
                         <div class="d-flex justify-content-between mb-2">
                             <span>Delivery</span>
 
-                            {% if total >= 500 %}
+                            {% if delivery == 0 %}
                             <span class="text-success">FREE</span>
                             {% else %}
-                            <span>₹50</span>
+                            <span>₹{{ delivery|floatformat:2 }}</span>
                             {% endif %}
 
                         </div>
@@ -162,11 +162,7 @@
 
                             <span class="fw-bold">
 
-                            {% if total >= 500 %}
-                                ₹{{ total }}
-                            {% else %}
-                                ₹{{ total|add:50 }}
-                            {% endif %}
+                            ₹{{ grand_total|floatformat:2 }}
 
                             </span>
                         </div>
