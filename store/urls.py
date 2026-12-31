@@ -12,7 +12,6 @@ urlpatterns = [
     path("product/<int:id>/", views.product_detail, name="product_detail"),
     path("product/<slug:slug>/", views.product_detail_slug, name="product_detail_slug"),
     path("category/<int:category_id>/", views.category_products, name="category_products"),
-
     path("cart/", views.cart, name="cart"),
     path("cart/add/<int:id>/", cart_views.add_cart, name="add_cart"),
     path("cart/add/<int:id>/<int:quantity>/", views.add_cart_quantity, name="add_cart_quantity"),
@@ -23,22 +22,18 @@ urlpatterns = [
     path("cart/count/", views.get_cart_count, name="cart_count"),
     path("cart/save-for-later/<int:id>/", views.save_for_later, name="save_for_later"),
     path("add/<int:id>/", cart_views.add_cart),
-
     path("checkout/", views.checkout, name="checkout"),
     path("checkout/success/", views.success, name="success"),
     path("checkout/apply-promo/", views.apply_promo, name="apply_promo"),
     path("checkout/validate/", views.validate_checkout, name="validate_checkout"),
-
     path("orders/", views.order_history, name="order_history"),
     path("order/<int:id>/", views.order_detail, name="order_detail"),
     path("order/<int:id>/track/", views.track_order, name="track_order"),
     path("order/<int:id>/cancel/", views.cancel_order, name="cancel_order"),
     path("order/<int:id>/invoice/", views.download_invoice, name="download_invoice"),
-
     path("login/", views.login_view, name="login"),
     path("logout/", views.logout_view, name="logout"),
     path("signup/", views.signup, name="signup"),
-
     path("auth/login/", auth_views.LoginView.as_view(
         template_name="login.html", redirect_authenticated_user=True
     ), name="auth_login"),
@@ -63,7 +58,6 @@ urlpatterns = [
     path("auth/password-change/done/", auth_views.PasswordChangeDoneView.as_view(
         template_name="password_change_done.html"
     ), name="password_change_done"),
-
     path("profile/", views.profile, name="profile"),
     path("profile/edit/", views.edit_profile, name="edit_profile"),
     path("profile/addresses/", views.manage_addresses, name="manage_addresses"),
@@ -73,7 +67,6 @@ urlpatterns = [
     path("profile/wishlist/", views.wishlist, name="wishlist"),
     path("profile/wishlist/add/<int:id>/", views.add_to_wishlist, name="add_to_wishlist"),
     path("profile/wishlist/remove/<int:id>/", views.remove_from_wishlist, name="remove_from_wishlist"),
-
     path("api/cart/", views.api_cart, name="api_cart"),
     path("api/cart/add/", views.api_add_to_cart, name="api_add_to_cart"),
     path("api/cart/update/", views.api_update_cart, name="api_update_cart"),
@@ -82,7 +75,6 @@ urlpatterns = [
     path("api/product/<int:id>/", views.api_product_detail, name="api_product_detail"),
     path("api/categories/", views.api_categories, name="api_categories"),
     path("api/checkout/", views.api_checkout, name="api_checkout"),
-
     path("about/", TemplateView.as_view(template_name="about.html"), name="about"),
     path("contact/", views.contact, name="contact"),
     path("faq/", TemplateView.as_view(template_name="faq.html"), name="faq"),
@@ -90,7 +82,6 @@ urlpatterns = [
     path("privacy/", TemplateView.as_view(template_name="privacy.html"), name="privacy"),
     path("shipping/", TemplateView.as_view(template_name="shipping.html"), name="shipping"),
     path("returns/", TemplateView.as_view(template_name="returns.html"), name="returns"),
-
     path("blog/", views.blog_list, name="blog_list"),
     path("blog/<slug:slug>/", views.blog_detail, name="blog_detail"),
     path("offers/", views.offers, name="offers"),
@@ -107,7 +98,7 @@ urlpatterns = [
     path("robots.txt/", TemplateView.as_view(template_name="robots.txt", content_type="text/plain"), name="robots"),
 ]
 
-handler404 = "store.views.custom_404"
-handler500 = "store.views.custom_500"
-handler403 = "store.views.custom_403"
-handler400 = "store.views.custom_400"
+handler404 = "store.error_handlers.custom_404"
+handler500 = "store.error_handlers.custom_500"
+handler403 = "store.error_handlers.custom_403"
+handler400 = "store.error_handlers.custom_400"
