@@ -18,16 +18,16 @@ def add_cart(request, id):
         defaults={"quantity": 1},
     )
 
+    added = created
     if not created:
         if item.quantity < 20:
             item.quantity += 1
             item.save(update_fields=["quantity"])
+            added = True
         else:
             messages.info(request, "Maximum quantity per cake is 20.")
 
-    if created:
-        messages.success(request, f"{cake.name} added to your cart.")
-    elif item.quantity <= 20:
+    if added:
         messages.success(request, f"{cake.name} added to your cart.")
 
     next_url = request.POST.get("next", "")
